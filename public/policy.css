@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
+main { margin: 48px auto; max-width: 68ch; padding: 0 20px; }
+h1,h2 { line-height: 1.2; } header { display: flex; gap: 12px; align-items: center; }
+header img { width: 44px; height: 44px; } a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

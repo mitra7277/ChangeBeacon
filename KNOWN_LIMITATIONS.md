@@ -1,0 +1,10 @@
+# Known limitations
+
+- Monitoring requires the browser and device to be running. A closed browser, sleeping device, delayed alarm or saturated job queue can delay or skip observations. Changes that appear and disappear between checks may be missed.
+- Each background check reads the public HTML response. Browsers may display content populated later by JavaScript, cookie consent, locale, account, or region. The picker can highlight rendered elements whose content is missing from the public HTML. There is no background JavaScript rendering, CAPTCHA handling, credential injection, or paywall bypass.
+- Use the final destination URL. Redirects, private and browser-internal targets, local suffixes and IP ranges, IPv6 literals, non-HTML responses, blocked requests and unsupported encodings or markup can prevent a check. URL validation cannot verify DNS resolution.
+- CSS selectors can stop matching after a redesign. Templates for government jobs and exams watch pages selected by the user and do not supply a site directory. Keyword and stock rules use case-insensitive substring matching, with unavailable terms taking precedence. Ignore patterns are literal phrases.
+- Price rules expect one readable amount. Multi-price elements, ranges, conversion, and unfamiliar local formats can fail. An unqualified currency symbol is displayed as written. Currency changes require review.
+- The HTML response limit is 2 MiB and the observed plain-text limit is 32,000 characters after ignored phrases are applied. Site rate limits can delay all rules for the same host. The configured history cap excludes current snapshots, settings, and database overhead.
+- Restore is a merge and skips duplicate rules. Imported sites without permission are paused until access is granted. Encryption and cloud backup are outside this release.
+- OS settings, notification permission and do-not-disturb modes can suppress alerts. Alert clicks open local history. Store signatures and approval are handled by the browser vendors.
