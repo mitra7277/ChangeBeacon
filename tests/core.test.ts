@@ -106,3 +106,19 @@ test('strict import limits and formula-safe CSV output', () => {
     new Map([['m', '=1+2']]))
   assert.match(report, /"'=1\+2"/)
 })
+
+test('opt-in noise filtering ignores marked ad rotations while preserving real changes and legacy rules', async () => {
+  const page = (headline: string, ad: string) => '<main><h1>' + headline +
+    '</h1><div class="ad-slot sidebar">' + ad + '</div><aside data-promo-rotation>' + ad +
+    '</aside><p class="product-description">Promotional pricing details</p></main>'
+  const legacy = ruleSchema.parse(rule)
+  const filtered = { ...legacy, noiseFilter: true }
+  const before = await observe(page('Results on Monday', 'First promotion'), filtered)
+  const rotated = await observe(page('Results on Monday', 'Second promotion'), filtered)
+  assert.equal(before.text, 'Results on Monday Promotional pricing details')
+  assert.deepEqual(changes(before, rotated, filtered), [])
+  assert.deepEqual(changes(rotated, await observe(page('Results on Tuesday', 'Third promotion'), filtered), filtered), ['change'])
+  assert.notEqual((await observe(page('Results on Monday', 'First promotion'), legacy)).hash,
+    (await observe(page('Results on Monday', 'Second promotion'), legacy)).hash)
+  assert.equal(extractText('<div class="promo-banner">Selected price $15</div>', '.promo-banner', true), 'Selected price $15')
+})

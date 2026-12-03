@@ -17,7 +17,9 @@ export function validateSelector(selector: string) {
   } catch { throw new CheckError('selector') }
 }
 
-export function extractText(html: string, selector: string): string {
+const noiseMarker = /^(?:ad|ads|adsbygoogle|advert|advertisement|ad[-_](?:slot|banner|container|unit|wrapper|rotation)(?:[-_].+)?|(?:rotating[-_])?promo(?:tional)?[-_](?:banner|carousel|rotation|strip|slot)(?:[-_].+)?|sponsored[-_](?:banner|slot))$/i
+
+export function extractText(html: string, selector: string, noiseFilter = false): string {
   const doc = parseDocument(html)
   const root = selector ? (() => {
     try { return selectOne(selector, doc) } catch { throw new CheckError('selector') }
@@ -34,6 +36,16 @@ export function extractText(html: string, selector: string): string {
     const tag = isTag(node) ? node.name : ''
     if (isTag(node) && (skipped.has(tag) || 'hidden' in node.attribs ||
       /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/i.test(node.attribs.style ?? ''))) continue
+    if (noiseFilter && node !== root && isTag(node)) {
+      const attrs = node.attribs
+      const markers = [attrs.id, attrs.class].filter(Boolean).join(' ').split(/\s+/)
+      if ('data-ad-slot' in attrs || 'data-ad-unit' in attrs || 'data-promo-rotation' in attrs ||
+        /^(?:advertisement|advertising|sponsored content)$/i.test(attrs['aria-label']?.trim() ?? '') ||
+        markers.some(marker => noiseMarker.test(marker))) {
+        parts.push(' ')
+        continue
+      }
+    }
     if (blocks.has(tag)) { parts.push(' '); stack.push(' ') }
     if (hasChildren(node)) {
       for (let index = node.children.length - 1; index >= 0; index--) stack.push(node.children[index])
@@ -73,7 +85,7 @@ export async function hash(text: string) {
 }
 
 export async function observe(html: string, rule: Rule): Promise<Snapshot> {
-  let text = extractText(html, rule.mode === 'page' ? '' : rule.selector)
+  let text = extractText(html, rule.mode === 'page' ? '' : rule.selector, rule.noiseFilter)
   for (const pattern of rule.ignore) {
     const literal = pattern.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g, '\\$&')
     text = text.replace(new RegExp(literal, 'giu'), '')

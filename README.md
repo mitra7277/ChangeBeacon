@@ -1,4 +1,4 @@
-# ChangeBeacon 1.0.0
+# ChangeBeacon 1.0.1
 
 **Watch the web, so you don't have to.**
 

@@ -73,12 +73,15 @@ export function RuleForm({ initial, id, preview, t, onSave, cancel }: {
         setCustom(e.target.value === 'custom')
         if (e.target.value !== 'custom') update('interval', Number(e.target.value))
       }}>
-        {SCHEDULE.map(option => <option key={option} value={option}>{option >= 1440 ? '24 ' + t.hours : option >= 60 ? option / 60 + ' ' + t.hours : option + ' ' + t.minutes}</option>)}
+        {SCHEDULE.map(option => <option key={option} value={option}>{option >= 1440 ? '24 ' + t.hours : option >= 60 ? option / 60 + ' ' + t.hours : option + ' ' + t.minutes}{option === 30 ? ' · ' + t.recommended : ''}</option>)}
         <option value="custom">{t.customInterval}</option>
       </select></label>
       {custom && <label>{t.minutes}<input required type="number" min="1" max="10080" value={rule.interval || ''} onChange={e => update('interval', Number(e.target.value))} />
         <small>{t.timeHint}</small></label>}
     </div>
+    <div><label className="checkbox"><input type="checkbox" checked={rule.noiseFilter === true}
+      onChange={e => update('noiseFilter', e.target.checked)} aria-describedby="noise-filter-hint" />{t.noiseFilter}</label>
+      <small id="noise-filter-hint">{t.noiseFilterHint}</small></div>
     <label>{t.ignore}<textarea rows={2} value={ignore} onChange={e => setIgnore(e.target.value)} /><small>{t.ignoreHint}</small></label>
     {(rule.mode === 'section' || rule.mode === 'price') && <small>{t.pickHint}</small>}
     <p className="privacy-note"><ShieldCheck size={17} aria-hidden />{t.permitHint}</p>

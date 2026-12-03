@@ -47,6 +47,7 @@ export const ruleSchema = z.strictObject({
   interval,
   selector: z.string().trim().max(500),
   ignore: textItems,
+  noiseFilter: z.boolean().optional(),
   keywords: textItems,
   inStock: textItems,
   outStock: textItems,
@@ -113,7 +114,7 @@ export function newRule(intervalMinutes: number): Rule {
 }
 
 export function signature(rule: Rule) {
-  return JSON.stringify([rule.url, rule.mode, rule.selector,
+  return JSON.stringify([rule.url, rule.mode, rule.selector, rule.noiseFilter === true,
     ...[rule.keywords, rule.ignore, rule.inStock, rule.outStock].map(items => [...new Set(items.map(item => item.toLowerCase()))].sort()),
     rule.mode === 'price' ? rule.target : null])
 }

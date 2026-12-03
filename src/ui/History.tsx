@@ -7,20 +7,34 @@ import { date, Empty, External, messageFor, money, notice } from './common'
 import type { Strings } from './i18n'
 
 function Compare({ row, t }: { row: Entry; t: Strings }) {
+  if (!row.before && !row.after) return null
   const before = row.before?.text ?? ''
   const after = row.after?.text ?? ''
-  if (!before && !after) return null
-  const replacement = [{ value: before, removed: true, added: false }, { value: after, added: true, removed: false }]
+  const comparable = !!row.before && !!row.after
   const priceChanged = row.before?.price && row.after?.price && row.before.price.amount !== row.after.price.amount
-  const parts = priceChanged ? replacement : diffWordsWithSpace(before, after, { timeout: 120 }) ?? replacement
+  const parts = !comparable ? [] : priceChanged
+    ? [{ value: before, removed: true, added: false }, { value: after, added: true, removed: false }]
+    : diffWordsWithSpace(before, after, { timeout: 120 })
+  const added = parts?.filter(part => part.added && part.value.trim()) ?? []
+  const removed = parts?.filter(part => part.removed && part.value.trim()) ?? []
+  const summary = !comparable ? t.baselineComparison : !parts ? t.diffUnavailable
+    : t.changeCount.replace('{added}', String(added.length)).replace('{removed}', String(removed.length))
   return <section className="panel detail-panel">
-    <div className="section-header"><h2>{t.comparison}</h2><div className="diff-key"><span className="diff-del">{t.removed}</span><span className="diff-add">{t.added}</span></div></div>
-    <div className="compare">
-      <div><h3>{t.before}</h3><p>{before ? parts.filter(part => !part.added).map((part, index) =>
-        part.removed ? <del className="diff-del" key={index}>{part.value}</del> : <span key={index}>{part.value}</span>) : t.noSnapshot}</p></div>
-      <div><h3>{t.after}</h3><p>{after ? parts.filter(part => !part.removed).map((part, index) =>
-        part.added ? <ins className="diff-add" key={index}>{part.value}</ins> : <span key={index}>{part.value}</span>) : t.noSnapshot}</p></div>
-    </div>
+    <div className="section-header"><h2>{t.comparison}</h2></div>
+    <p className="comparison-summary">{summary}</p>
+    {comparable && parts && <div className="compare changed-content">
+      <div><h3>{t.removed}</h3>{removed.length ? <ul>{removed.map((part, index) =>
+        <li key={index}><del className="diff-del">{part.value.trim()}</del></li>)}</ul> : <p>{t.noRemoved}</p>}</div>
+      <div><h3>{t.added}</h3>{added.length ? <ul>{added.map((part, index) =>
+        <li key={index}><ins className="diff-add">{part.value.trim()}</ins></li>)}</ul> : <p>{t.noAdded}</p>}</div>
+    </div>}
+    <details className="snapshot-details">
+      <summary>{t.fullSnapshot}</summary>
+      <div className="compare">
+        <div><h3>{t.before}</h3><p>{row.before ? before || '—' : t.noSnapshot}</p></div>
+        <div><h3>{t.after}</h3><p>{row.after ? after || '—' : t.noSnapshot}</p></div>
+      </div>
+    </details>
   </section>
 }
 
@@ -106,7 +120,7 @@ export function HistoryView({ monitor, selected, settings, t, refresh }: {
       <span>{t.next} <strong>{date(monitor.rule.paused ? undefined : monitor.next, settings.lang)}</strong></span></div>
     {error && <p role="alert" className="error">{error}</p>}
     {monitor.rule.mode === 'price' && <PriceHistory monitor={monitor} rows={rows} settings={settings} t={t} />}
-    {record && <Compare row={record} t={t} />}
+    {record && <Compare key={record.id} row={record} t={t} />}
     <section className="panel">
       <div className="section-header"><h2><Activity size={19} />{t.history}</h2><select aria-label={t.status} value={filter}
         onChange={e => { setFilter(e.target.value); setCount(20) }}>

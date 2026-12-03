@@ -30,3 +30,5 @@ Open **Settings** for theme, language, check defaults, alert preferences and ret
 **How do I stop or remove website access?** Pause the monitor or revoke its permission in the browser's extension controls. Use **Reset all data** to remove current rules, history, settings and granted website access.
 
 **Why did an alert appear only inside ChangeBeacon?** Check the extension's alert preferences, browser notification permission, and OS notification or focus settings.
+
+Enable **Ignore ads and rotating promotions** in a monitor to skip clearly marked ad and promotion blocks. A fresh baseline is taken after changing this setting. Ads without recognizable markup can still appear in comparisons. Keep the 30-minute default for routine monitoring.

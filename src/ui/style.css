@@ -148,3 +148,9 @@ dialog::backdrop { background: #12102194; }.modal-header { position: sticky; top
 @media (max-width: 590px) { .app-shell { display: block; }.sidebar { min-height: 0; height: auto; flex-direction: row; justify-content: space-between; position: static; padding: 8px 12px; }.brand-link { margin: 0; }.sidebar nav { display: flex; }.topbar { min-height: 48px; }.content { padding: 15px 12px 40px; }.dashboard-hero { padding: 18px 13px; flex-wrap: wrap; }.radar { right: -122px; }.settings-grid,.compare { grid-template-columns: 1fr; }.price-grid { grid-template-columns: repeat(2,1fr); }
   table,tbody,tr,td { display: block; }thead { position: absolute; height: 1px; width: 1px; overflow: hidden; }.table-wrap tr { display: grid; grid-template-columns: 1fr 1fr; position: relative; padding: 10px 12px; border-top: 1px solid var(--line); }.table-wrap td { border: 0; padding: 4px 0; width: auto; }.table-wrap td:first-child { grid-column: 1 / -1; padding-right: 45px; }.table-wrap td:not(:first-child):not(:last-child)::before { content: attr(data-label); display: block; font-size: .68rem; font-weight: 700; }.table-wrap td:last-child { position: absolute; right: 8px; top: 8px; }.page-title { align-items: flex-start; flex-wrap: wrap; } }
 @media (prefers-reduced-motion: no-preference) { .button,.icon-button { transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; } }
+
+.comparison-summary { margin: 0 19px 12px; color: var(--muted); }
+.changed-content ul { margin: 6px 0 0; padding: 0; list-style: none; max-height: 38vh; overflow: auto; overflow-wrap: anywhere; }
+.changed-content li + li { margin-top: 6px; }
+.snapshot-details > summary { margin: 14px 19px 0; color: var(--primary); font-weight: 650; }
+.snapshot-details[open] > summary { margin-bottom: 12px; }

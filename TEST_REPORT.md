@@ -1,5 +1,9 @@
 # ChangeBeacon 1.0.0 verification
 
+## 1.0.1 update
+
+TypeScript, ESLint, 11 unit and storage tests, and three Chrome browser scenarios passed. These verified the change-only comparison, expandable full snapshots, opt-in filtering on an existing monitor, and the existing monitoring and restart workflows. The Chrome package manifest matches 1.0.0 except for the version.
+
 Testing uses local, controlled HTML fixtures and production build artifacts. The main fixture serves public-page equivalents under test hostnames. Automated browser tests use real extension API calls, background fetches, alarms, IndexedDB state and React rendering.
 
 ## Test commands

@@ -1,4 +1,10 @@
 # Changelog
+## 1.0.1
+
+- Show change counts and edited excerpts in history, with full snapshots available on demand.
+- Add an optional per-monitor filter for marked ads and rotating promotions. Existing monitors keep their settings.
+- Label 30 minutes as the recommended check interval.
+
 
 ## 1.0.0 · 3 December 2026
 
